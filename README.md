@@ -17,7 +17,7 @@ A dark maze, run on the new loadout and the gore system.
 
 ## Front 2 — THE GRID CITY (endless mob war)
 
-The round desert casino city — grid streets, the Tower at the center — as an endless war.
+The round desert casino city — grid streets, the Tower at the center — as an endless war. The town is LIT: casino neon everywhere, a place that glows — gone to seed: ABANDONED WAREHOUSES all over the grid and TRASHED ALLEYS between the blocks, and the alleys are fight lanes, not decoration.
 
 - **Enemy vehicles**: hostile cars patrol the grid (imported vehicle family, below) — black with red glow, staging ambushes at intersections.
 - **In the vehicle**: gun chases through the grid — your car's side guns (LB/RB) against theirs, nerve-endurance driving.
