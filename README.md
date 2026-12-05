@@ -22,6 +22,8 @@ The round desert casino city — grid streets, the Tower at the center — as an
 - **Enemy vehicles**: hostile cars patrol the grid (imported vehicle family, below) — black with red glow, staging ambushes at intersections.
 - **In the vehicle**: gun chases through the grid — your car's side guns (LB/RB) against theirs, nerve-endurance driving.
 - **Out of the vehicle**: park it and fight on foot — the war doesn't pause when you step out; enemy cars keep arriving and their crews pile out.
+- **Teammates**: you don't fight alone — AI teammates war beside you, in the car and on foot.
+- **Territory objectives**: the grid is divided into territories. The objective ladder: NEUTRALIZE a territory (clear its enemies and vehicles), then TAKE IT OVER — one by one, block by block, until the city is yours. Each fallen territory raises the pressure on the next.
 - **Endless**: the mob war escalates until you fall. Score is survival.
 - **Cover**: the grid is dressed for fighting — ABANDONED CARS (the imported vehicle family, wrecked and dark), DUMPSTERS, and street clutter everywhere, placed as real cover to hide and fight behind, on foot and as choke points for car fights.
 
