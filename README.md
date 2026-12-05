@@ -25,9 +25,10 @@ The round desert casino city — grid streets, the Tower at the center — as an
 - **Teammates**: you don't fight alone — AI teammates war beside you, in the car and on foot.
 - **Territory objectives**: the grid is divided into territories. The objective ladder: NEUTRALIZE a territory (clear its enemies and vehicles), then TAKE IT OVER — one by one, block by block, until the city is yours. Each fallen territory raises the pressure on the next.
 - **Endless**: the mob war escalates until you fall. Score is survival.
+- **Immediate respawn**: death is a blink — you are back in the fight at once, no timer, no death screen. The war never waits for you.
 - **Enterable buildings**: the city's buildings are real interiors, not facades — you go inside them and the war follows you in.
 - **Towers & warehouses**: the grid's territories anchor on landmarks — TOWERS (vertical strongholds, fought floor by floor) and WAREHOUSES (big indoor gunfight halls, the wide-room fight at city scale). Taking a territory means taking its landmark.
-- **Cover**: the grid is dressed for fighting — ABANDONED CARS (the imported vehicle family, wrecked and dark), DUMPSTERS, and street clutter everywhere, placed as real cover to hide and fight behind, on foot and as choke points for car fights.
+- **Cover**: the grid is dressed for fighting — ABANDONED CARS (the imported vehicle family, wrecked and dark — including BLOWN-UP hulks, burned and torn open by the war), DUMPSTERS, and street clutter everywhere, placed as real cover to hide and fight behind, on foot and as choke points for car fights.
 
 ## Imported vehicles
 
