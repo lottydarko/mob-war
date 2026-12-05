@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOB WAR — Maze Campaign &amp; Grid City</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Diegetic blood / damage vignette overlay -->
+    <div id="blood-overlay"></div>
+    <div id="damage-flash"></div>
+
+    <!-- Minimal non-intrusive HUD (NO maze markers, NO hints, NO timers, NO death screen) -->
+    <div id="hud">
+      <div id="hud-top-left">
+        <div id="mode-badge">MAZE · FLOOR 1</div>
+        <div id="city-territory-bar" class="hidden"></div>
+      </div>
+      <div id="hud-bottom-left">
+        <div id="hp-bar-wrap">
+          <div id="hp-bar-fill"></div>
+        </div>
+        <div id="hp-text">100</div>
+        <div id="cig-count">CIG [H/RB]: 3</div>
+      </div>
+      <div id="hud-bottom-right">
+        <div id="weapon-name">PP-41 BURIA</div>
+        <div id="ammo-text">71 / ∞</div>
+        <div id="money-text" class="hidden">$0</div>
+      </div>
+      <div id="crosshair">+</div>
+    </div>
+
+    <!-- Mode Switch / Instant Start Strip (non-blocking, disappears on click/play) -->
+    <div id="mode-strip">
+      <button id="btn-maze" class="mode-btn active">THE MAZE</button>
+      <button id="btn-city" class="mode-btn">THE GRID CITY</button>
+      <span id="lock-prompt">CLICK TO ENGAGE · [1] PRIMARY · [2] SWORD+PISTOL · [Q/LB] GRAB · [V/RS] STOMP · [H] CIG</span>
+    </div>
+
+    <!-- Immediate Manual Respawn Banner (no timer, no death screen — instant press) -->
+    <div id="respawn-prompt" class="hidden">
+      <div class="respawn-title">DOWN</div>
+      <div class="respawn-sub">PRESS SPACE / CLICK / A TO RESPAWN</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
