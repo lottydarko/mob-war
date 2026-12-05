@@ -12,6 +12,7 @@ A dark maze, run on the new loadout and the gore system.
 - **Gates**: gates on the path stay locked until every enemy at that gate is dead.
 - **Width rhythm**: the path widens into open gunfight rooms (shooters holding space, zombies flooding it), then tightens back to grab-range corridors built for wall-running.
 - **Seamless elevator**: the ride down is a real animation that plays while the next level loads — doors close, descent, the bell, doors open. No loading screen, ever.
+- **Immediate respawn**: same law as the mob war — death is a blink, back in at once on your press. No timer, no death screen.
 - **Loadout**: start with an automatic — the **PP-41 "BURIA"** SMG. The **KS-23 "VOSTOK"** is an early find in the maze. Sword + pistol is the secondary stance; the gore system is the star: grab executions (head bash is the default finisher), the repeatable face stomp (20 cap), corpse throws, dismemberment, blood that follows velocity.
 - **Enemies**: zombies everywhere; shadow walkers in the pitch-black zones.
 
