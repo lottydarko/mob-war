@@ -31,6 +31,10 @@ The round desert casino city — grid streets, the Tower at the center — as an
 - **Towers & warehouses**: the grid's territories anchor on landmarks — TOWERS (vertical strongholds, fought floor by floor) and WAREHOUSES (big indoor gunfight halls, the wide-room fight at city scale). Taking a territory means taking its landmark.
 - **Cover**: the grid is dressed for fighting — ABANDONED CARS (the imported vehicle family, wrecked and dark — including BLOWN-UP hulks, burned and torn open by the war), DUMPSTERS, and street clutter everywhere, placed as real cover to hide and fight behind, on foot and as choke points for car fights.
 
+## Controls note
+
+On foot: **Y = enter vehicle** — your car, the team vehicle, any rideable car.
+
 ## The team vehicle
 
 The mob war adds a TEAM VEHICLE to the family: a crew carrier you ride WITH your teammates instead of rolling solo — one drives, the team rides and fights from it. Solo car for lone runs; team vehicle when the mob rolls together.
