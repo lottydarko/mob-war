@@ -23,6 +23,7 @@ The round desert casino city — grid streets, the Tower at the center — as an
 - **In the vehicle**: gun chases through the grid — your car's side guns (LB/RB) against theirs, nerve-endurance driving.
 - **Out of the vehicle**: park it and fight on foot — the war doesn't pause when you step out; enemy cars keep arriving and their crews pile out.
 - **Endless**: the mob war escalates until you fall. Score is survival.
+- **Cover**: the grid is dressed for fighting — ABANDONED CARS (the imported vehicle family, wrecked and dark), DUMPSTERS, and street clutter everywhere, placed as real cover to hide and fight behind, on foot and as choke points for car fights.
 
 ## Imported vehicles
 
