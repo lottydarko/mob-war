@@ -24,6 +24,7 @@ declare global {
         | 'city_territory_takeover'
         | 'city_team_vehicle'
         | 'city_cockpit_chase'
+        | 'city_cockpit_evolution'
       ) => Promise<void>;
       stepFrames: (n: number, dt?: number) => void;
     };
@@ -834,16 +835,17 @@ async function boot(): Promise<void> {
         viewmodel.setPrimaryGun('buria');
       } else if (name === 'maze_face_stomp') {
         startMaze(1);
-        // Put a downed zombie supine in front of player (yaw=PI so head lies toward player) and freeze at boot-on-face impact!
+        // Supine zombie at z=-3.50, yaw=PI -> head sits at z=-2.735, eyes facing +Y
+        // Player at z=-2.00, pitch=-1.04 -> right boot extends to z=-2.74, y=0.22 directly ON the face!
         const z = chars.zombies[0];
         z.x = 0.04;
         z.y = 0;
-        z.z = -3.72;
+        z.z = -3.26;
         z.yaw = Math.PI;
         z.downed = true;
         z.alive = true;
         z.hp = 40;
-        movement.teleport(0, 0, -2.42, 0, -0.66); // looking down at victim's face so boot + face fill frame!
+        movement.teleport(0, 0, -2.00, 0, -1.08);
         const victimView: ExecutionVictimView = {
           key: z.key,
           kind: 'zombie',
@@ -856,11 +858,11 @@ async function boot(): Promise<void> {
           downed: true,
           freshCorpse: false,
           stompCount: 0,
-          dist: 0.65,
+          dist: 0.75,
         };
         exec.beginFaceStompAtImpact(victimView, execCallbacks);
-        camBlood01 = 0.22; // crisp view of boot on face
-        bloodOverlayEl.style.opacity = '0.22';
+        camBlood01 = 0.14;
+        bloodOverlayEl.style.opacity = '0.14';
       } else if (name === 'maze_elevator_ride') {
         startMaze(1);
         const eb = maze.layout.elevatorBounds;
@@ -896,7 +898,7 @@ async function boot(): Promise<void> {
         startCity();
         const tv = vehicles.teamVehicle!;
         movement.teleport(tv.x - 5.2, 0, tv.z - 5.6, -Math.PI * 0.72, 0.04);
-      } else if (name === 'city_cockpit_chase') {
+      } else if (name === 'city_cockpit_chase' || name === 'city_cockpit_evolution') {
         startCity();
         const playerCar = vehicles.vehicles.find((v) => v.variant === 'player')!;
         vehicles.activeVehicle = playerCar;
@@ -904,15 +906,19 @@ async function boot(): Promise<void> {
         playerCar.driverIsPlayer = true;
         playerCar.rig.setCockpitVisible(true);
         playerCar.x = 18;
-        playerCar.y = 0.6;
+        playerCar.y = name === 'city_cockpit_evolution' ? 3.4 : 0.7;
         playerCar.z = 12;
         playerCar.vx = 0;
         playerCar.vz = -18;
         playerCar.yaw = 0;
+        playerCar.steamTimer = name === 'city_cockpit_evolution' ? 0.8 : 0;
+        playerCar.gearPullAnim = name === 'city_cockpit_evolution' ? 0.45 : 0;
+        carLookYawOffset = 0;
+        carLookPitchOffset = name === 'city_cockpit_evolution' ? -0.06 : 0.05;
         const enemyCar = vehicles.vehicles.find((v) => v.variant === 'enemy')!;
         enemyCar.x = 17.5;
         enemyCar.y = 0.8;
-        enemyCar.z = 1.5;
+        enemyCar.z = 1.0;
         enemyCar.yaw = 0.18;
         enemyCar.leftFlash = 0.9;
       }

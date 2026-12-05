@@ -309,17 +309,17 @@ export class VehicleManager {
           params.camera.fov = 75;
           params.camera.updateProjectionMatrix();
         } else {
-          // Seat camera forward inside Soviet steel cockpit (FOV ~102°)
-          const seatLocal = new THREE.Vector3(-0.38, 1.38 + bob, 0.02);
+          // Seat camera matching 10-cockpit-evolution-target.webp (FOV ~105°, wraparound consoles + top gauges + floor seam visible)
+          const seatLocal = new THREE.Vector3(0, 1.44 + bob, 0.42);
           seatLocal.applyAxisAngle(new THREE.Vector3(0, 1, 0), v.yaw);
           params.camera.position.set(v.x + seatLocal.x, v.y + seatLocal.y, v.z + seatLocal.z);
           params.camera.rotation.order = 'YXZ';
           params.camera.rotation.set(
-            THREE.MathUtils.clamp(params.playerPitchOffset + accelG * 0.5, -0.8, 0.8),
+            THREE.MathUtils.clamp(params.playerPitchOffset - 0.14 + accelG * 0.5, -0.8, 0.8),
             v.yaw + params.playerYawOffset,
             rollG * 0.55,
           );
-          params.camera.fov = Math.min(112, 98 + speed * 0.35);
+          params.camera.fov = Math.min(112, 104 + speed * 0.25);
           params.camera.updateProjectionMatrix();
         }
       } else if (v.variant === 'enemy') {

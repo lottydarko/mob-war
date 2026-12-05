@@ -216,10 +216,7 @@ export function buildGridCity(scene: THREE.Scene, col: CollisionWorld): CityBuil
     group.add(padRing);
 
     if (isMarket) {
-      // Night market stalls & warm string lights!
-      const mLight = new THREE.PointLight(0xffa448, 2.8, 42, 1.5);
-      mLight.position.set(cx, y + 7, cz);
-      group.add(mLight);
+      // Night market stalls & warm string lights (emissive glow, Chromebook 60fps!)
       for (let s = -2; s <= 2; s++) {
         const stall = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.8, 3.2), concreteMat);
         stall.position.set(cx + s * 6.5, y + 1.4, cz + 6);
@@ -310,14 +307,12 @@ export function buildGridCity(scene: THREE.Scene, col: CollisionWorld): CityBuil
     sign.position.set(cx, h - 1.6, cz + d / 2 + 0.12);
     group.add(sign);
 
-    // Territory beacon (red = hostile, green = controlled)
+    // Territory beacon (red = hostile, green = controlled — emissive + bloom, zero per-beacon PointLight cost!)
     const beaconMat = new THREE.MeshBasicMaterial({ color: 0xff2818 });
-    const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.9, 10, 8), beaconMat);
-    beacon.position.set(cx, h + 1.5, cz);
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), beaconMat);
+    beacon.position.set(cx, h + 1.6, cz);
     group.add(beacon);
-    const beaconLight = new THREE.PointLight(0xff2818, 2.5, 28, 1.5);
-    beaconLight.position.set(cx, h + 2.2, cz);
-    group.add(beaconLight);
+    const beaconLight = new THREE.PointLight(0xff2818, 0, 1, 1); // disabled by default for Chromebook 60fps
     disposables.push(beaconMat);
 
     territories.push({
@@ -333,6 +328,13 @@ export function buildGridCity(scene: THREE.Scene, col: CollisionWorld): CityBuil
   };
 
   territorySeeds.forEach((t, i) => buildEnterableLandmark(t, i));
+
+  const cachedSignMats = signDefs.map((sd) => {
+    const st = makeNeonSignTexture(sd.text, sd.bg, sd.fg);
+    const smat = new THREE.MeshBasicMaterial({ map: st });
+    disposables.push(st, smat);
+    return smat;
+  });
 
   // Decorative/Cover City Blocks on grid (leaving wide street lanes & trashed fight alleys!)
   const blockCoords = [-92, -46, 46, 92];
@@ -356,10 +358,10 @@ export function buildGridCity(scene: THREE.Scene, col: CollisionWorld): CityBuil
       group.add(b2);
       col.addBox({ id: `blk2_${bx}_${bz}`, minX: bx + 2, maxX: bx + 11, minY: 0, maxY: rightH, minZ: bz - 9, maxZ: bz + 9 });
 
-      const sd = signDefs[Math.abs(bx + bz) % signDefs.length];
-      const st = makeNeonSignTexture(sd.text, sd.bg, sd.fg);
-      disposables.push(st);
-      const sm = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 1.9), new THREE.MeshBasicMaterial({ map: st }));
+      const sm = new THREE.Mesh(
+        new THREE.PlaneGeometry(7.5, 1.9),
+        cachedSignMats[Math.abs(bx + bz) % cachedSignMats.length],
+      );
       sm.position.set(bx - 6.5, 5.5, bz + 9.1);
       group.add(sm);
     }
@@ -405,11 +407,17 @@ export function buildGridCity(scene: THREE.Scene, col: CollisionWorld): CityBuil
   gBack.position.set(gx, 2.2, gz + 6);
   group.add(gBack);
   col.addBox({ id: 'garage_back', minX: gx - 5, maxX: gx + 5, minY: 0, maxY: 4.4, minZ: gz + 5.8, maxZ: gz + 6.2 });
-  const garageLight = new THREE.PointLight(0xffb45a, 4.5, 24, 1.3);
+  // Warm dusk hemisphere bounce + single cozy Garage lamp (Chromebook 60fps light budget)
+  const cityHemi = new THREE.HemisphereLight(0x8870a8, 0x3b2c26, 0.85);
+  group.add(cityHemi);
+
+  const garageLight = new THREE.PointLight(0xffb45a, 4.5, 28, 1.3);
   garageLight.position.set(gx, 3.8, gz);
   group.add(garageLight);
 
-  // Warm streetlamps along the main avenues & territory plazas
+  // Glowing streetlamp fixtures (emissive orbs, zero extra PointLight shader loops!)
+  const lampBulbMat = new THREE.MeshBasicMaterial({ color: 0xffc878 });
+  disposables.push(lampBulbMat);
   const streetLampPositions: Array<[number, number]> = [
     [-12, 16],
     [18, 0],
@@ -419,9 +427,9 @@ export function buildGridCity(scene: THREE.Scene, col: CollisionWorld): CityBuil
     [-46, 30],
   ];
   for (const [lx, lz] of streetLampPositions) {
-    const sl = new THREE.PointLight(0xffb066, 5.5, 36, 1.3);
-    sl.position.set(lx, 7.2, lz);
-    group.add(sl);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 6), lampBulbMat);
+    orb.position.set(lx, 7.2, lz);
+    group.add(orb);
   }
 
   // 6. Кольцевая Oval Trains (2 opposing) + Spiral Sky Train + Flying Traffic

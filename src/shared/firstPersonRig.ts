@@ -194,13 +194,14 @@ export function buildFirstPersonLegs(): FirstPersonLegsRig {
     return g;
   };
 
-  const pantMat = new THREE.MeshStandardMaterial({ color: 0x2a313b, roughness: 0.84, metalness: 0.08 });
-  const kneeMat = new THREE.MeshStandardMaterial({ color: 0x171b20, roughness: 0.55, metalness: 0.25 });
-  const bootMat = new THREE.MeshStandardMaterial({ color: 0x463a30, roughness: 0.58, metalness: 0.18 });
-  const weltMat = new THREE.MeshStandardMaterial({ color: 0xb68b56, roughness: 0.68, metalness: 0.12 });
-  const soleMat = new THREE.MeshStandardMaterial({ color: 0x101215, roughness: 0.92, metalness: 0.05 });
-  const bloodSoleMat = new THREE.MeshStandardMaterial({ color: 0x5c0806, roughness: 0.25, metalness: 0.05 });
-  disposables.push(pantMat, kneeMat, bootMat, weltMat, soleMat, bloodSoleMat);
+  const pantMat = new THREE.MeshStandardMaterial({ color: 0x2c3440, roughness: 0.82, metalness: 0.08 });
+  const kneeMat = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.52, metalness: 0.25 });
+  const bootMat = new THREE.MeshStandardMaterial({ color: 0x5c4636, roughness: 0.52, metalness: 0.18 });
+  const weltMat = new THREE.MeshStandardMaterial({ color: 0xd4a46a, roughness: 0.62, metalness: 0.14 });
+  const soleMat = new THREE.MeshStandardMaterial({ color: 0x16181c, roughness: 0.88, metalness: 0.08 });
+  const bloodSoleMat = new THREE.MeshStandardMaterial({ color: 0x9c0e0a, roughness: 0.2, metalness: 0.05 });
+  const laceMat = new THREE.MeshStandardMaterial({ color: 0xc2b6a4, roughness: 0.75 });
+  disposables.push(pantMat, kneeMat, bootMat, weltMat, soleMat, bloodSoleMat, laceMat);
 
   const bootWorldAnchor = new THREE.Object3D();
 
@@ -251,6 +252,9 @@ export function buildFirstPersonLegs(): FirstPersonLegsRig {
       const lug = new THREE.Mesh(geo(new THREE.BoxGeometry(0.10, 0.01, 0.02)), bloodSoleMat);
       lug.position.set(0, -0.09, -0.04 - li * 0.042);
       ankle.add(lug);
+      const lace = new THREE.Mesh(geo(new THREE.BoxGeometry(0.068, 0.008, 0.01)), laceMat);
+      lace.position.set(0, 0.002 + li * 0.018, -0.05 - li * 0.018);
+      ankle.add(lace);
     }
 
     if (isRight) {
@@ -278,16 +282,16 @@ export function buildFirstPersonLegs(): FirstPersonLegsRig {
       const stompU = THREE.MathUtils.clamp(s.stompProgress01, 0, 1);
       const stompActive = stompU > 0.001;
 
-      // During stomp, bring hips forward so right boot is unmistakably in camera frame!
+      // During stomp, bring hips forward & right so BOTH legs stay visible and right boot lands dead-center on victim's face!
       const stompEnv = stompActive ? Math.sin(Math.min(1, stompU * 1.15) * Math.PI) : 0;
       const targetBackZ = stompActive
-        ? THREE.MathUtils.lerp(0.28, -0.02, stompEnv)
+        ? THREE.MathUtils.lerp(0.28, 0.16, stompEnv)
         : 0.30 + s.wallRunBlend * 0.04;
       const targetHipY = stompActive
-        ? THREE.MathUtils.lerp(s.eyeHeight - 0.80, s.eyeHeight - 0.88, stompEnv)
+        ? THREE.MathUtils.lerp(s.eyeHeight - 0.80, 0.78, stompEnv)
         : Math.max(0.4, s.eyeHeight - 0.80);
       const targetLeanX = stompActive
-        ? THREE.MathUtils.lerp(0.06, -0.05, stompEnv)
+        ? THREE.MathUtils.lerp(0.06, 0.14, stompEnv)
         : s.wallSide !== 0
           ? -s.wallSide * s.wallRunBlend * 0.05 + 0.06
           : 0.06;
@@ -340,19 +344,19 @@ export function buildFirstPersonLegs(): FirstPersonLegsRig {
           drive = rel;
         }
 
-        // Flex hip strongly forward (+X) so boot fills lower-center view, extend knee on impact!
-        rHipX = 0.92 * raise + 0.16 * drive;
-        rKneeX = -1.28 * raise + 0.82 * drive;
-        rAnkleX = 0.22 * raise + 0.24 * drive;
-        lHipX = -0.34;
-        lKneeX = -0.25;
+        // Flex knee forward (+X) on impact so shin & laced brown boot plant squarely on face with thigh out of center view!
+        rHipX = 0.56 * raise;
+        rKneeX = -1.25 * raise + 1.85 * drive;
+        rAnkleX = 0.15 * raise - 1.08 * drive;
+        lHipX = 0.18;
+        lKneeX = -0.32;
       }
 
-      left.hip.rotation.set(lHipX, 0, -0.03);
+      left.hip.rotation.set(lHipX, 0, stompActive ? -0.06 : -0.03);
       left.knee.rotation.set(lKneeX, 0, 0);
       left.ankle.rotation.set(lAnkleX, 0, 0);
 
-      right.hip.rotation.set(rHipX, 0, 0.03);
+      right.hip.rotation.set(rHipX, 0, stompActive ? -0.18 : 0.03);
       right.knee.rotation.set(rKneeX, 0, 0);
       right.ankle.rotation.set(rAnkleX, 0, 0);
     },
@@ -624,7 +628,7 @@ export function createPlayerViewmodel(camera: THREE.Camera): PlayerViewmodelCont
 
       // Flashlight state
       flashlight.intensity = p.flashlightOn ? 11.5 : 0;
-      closeFill.intensity = p.flashlightOn ? 1.8 : 0.45;
+      closeFill.intensity = p.stompProgress01 > 0.01 ? 5.2 : p.flashlightOn ? 2.2 : 0.45;
 
       // Weapon & hands pivot pose (tilts WITH camera during wall-runs!)
       const bobAmp = p.isGrounded ? Math.min(1, p.horizSpeed / 6.5) : 0;

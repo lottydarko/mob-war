@@ -778,8 +778,10 @@ export class CharacterManager {
     const ag = this.findEnemyByKey(key);
     if (!ag) return 0;
     ag.stompCount = Math.min(20, ag.stompCount + 1);
-    this.gore.spawnVelocityBlood(ag.x, ag.y + 0.2, ag.z, 0, 2.2, 0, 12, 3.2);
-    this.gore.spawnFloorDecal(ag.x, ag.y, ag.z, 0.85);
+    const hx = ag.x - Math.sin(ag.yaw) * 0.72;
+    const hz = ag.z - Math.cos(ag.yaw) * 0.72;
+    this.gore.spawnVelocityBlood(hx, ag.y + 0.22, hz, 0, 2.2, 0, 14, 2.8);
+    this.gore.spawnFloorDecal(hx, ag.y, hz, 0.95);
     return ag.stompCount;
   }
 
