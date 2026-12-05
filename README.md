@@ -31,6 +31,10 @@ The round desert casino city — grid streets, the Tower at the center — as an
 - **Towers & warehouses**: the grid's territories anchor on landmarks — TOWERS (vertical strongholds, fought floor by floor) and WAREHOUSES (big indoor gunfight halls, the wide-room fight at city scale). Taking a territory means taking its landmark.
 - **Cover**: the grid is dressed for fighting — ABANDONED CARS (the imported vehicle family, wrecked and dark — including BLOWN-UP hulks, burned and torn open by the war), DUMPSTERS, and street clutter everywhere, placed as real cover to hide and fight behind, on foot and as choke points for car fights.
 
+## The team vehicle
+
+The mob war adds a TEAM VEHICLE to the family: a crew carrier you ride WITH your teammates instead of rolling solo — one drives, the team rides and fights from it. Solo car for lone runs; team vehicle when the mob rolls together.
+
 ## Imported vehicles
 
 The enemy fleet and the player's car come from the vehicle-lab project (ПАРИТЕЛЬ-9): the Soviet hover sedan body + Soviet steel cockpit are the base family; enemy cars are variations of the player's own — black, with red enemy-only glow. Full spec: `vehicles/VEHICLE-SPEC-imported.md` (the compiled vehicle-sim prompt, Amendments 1–22, including the third-person option). Reference images: `vehicles/01-soviet-sedan-body.webp`, `vehicles/02-cockpit-soviet-steel.webp`.
