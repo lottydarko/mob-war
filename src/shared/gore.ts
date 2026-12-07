@@ -412,20 +412,36 @@ export class GoreExecutionController {
   }
 
   /**
-   * Forces a face stomp state immediately at the boot-on-face impact frame (for proof or scripted beat).
+   * Sets up a face stomp at a deterministic progress (for proof stills).
    */
-  public beginFaceStompAtImpact(v: ExecutionVictimView, cb: ExecutionCallbacks): void {
+  private initFaceStompAtProgress(v: ExecutionVictimView, progress01: number, cb: ExecutionCallbacks): void {
+    const duration = 0.46;
+    const clamped = THREE.MathUtils.clamp(progress01, 0, 1);
     this.phase = 'face_stomp';
     this.targetKey = v.key;
     this.targetKind = v.kind;
-    this.timer = 0.22; // right at impact (0.22 / 0.46 ≈ 0.48)
-    this.duration = 0.46;
+    this.timer = clamped * duration;
+    this.duration = duration;
     this.impactDone = false;
     this.victimX = v.x;
     this.victimY = v.y;
     this.victimZ = v.z;
-    this.stompProgress01 = 0.48;
-    cb.setVictimExecPose(v.key, v.kind, 'downed_stomp', 0.48);
+    this.stompProgress01 = clamped;
+    cb.setVictimExecPose(v.key, v.kind, 'downed_stomp', clamped);
+  }
+
+  /**
+   * Forces a face stomp state immediately at the mid-swing boot-raised frame (for proof).
+   */
+  public beginFaceStompAtMidSwing(v: ExecutionVictimView, cb: ExecutionCallbacks): void {
+    this.initFaceStompAtProgress(v, 0.39, cb);
+  }
+
+  /**
+   * Forces a face stomp state immediately at the boot-on-face impact frame (for proof or scripted beat).
+   */
+  public beginFaceStompAtImpact(v: ExecutionVictimView, cb: ExecutionCallbacks): void {
+    this.initFaceStompAtProgress(v, 0.48, cb);
     cb.incrementVictimStomp(v.key, v.kind);
     cb.damageVictim(v.key, v.kind, 45, true, 'stomp');
     cb.onAudio('stomp');

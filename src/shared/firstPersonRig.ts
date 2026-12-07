@@ -636,17 +636,47 @@ export function createPlayerViewmodel(camera: THREE.Camera): PlayerViewmodelCont
       const bobY = Math.abs(Math.sin(p.stridePhase)) * -0.011 * bobAmp;
       const wallTiltRoll = p.wallSide * p.wallRunBlend * 0.22;
 
-      const execActive = p.execMode !== 'none';
-      const hideGunForExec = execActive || p.stompProgress01 > 0.01;
-      for (const rig of Object.values(gunRigs)) {
-        if (hideGunForExec && activeSlot === 'primary') rig.root.visible = false;
-      }
-      if (hideGunForExec && activeSlot === 'secondary') {
-        swordRig.root.visible = false;
-        pistolRig.root.visible = false;
+      // Only upper-body hand executions tuck the held weapon away; leg stomps (face_stomp, air_stomp_dive)
+      // keep the held weapon, hands, and sleeves visible for every frame.
+      const handExecActive =
+        p.execMode === 'grab_hold' ||
+        p.execMode === 'head_bash' ||
+        p.execMode === 'punch_flurry' ||
+        p.execMode === 'knife' ||
+        p.execMode === 'choke' ||
+        p.execMode === 'corpse_throw';
+      if (handExecActive) {
+        if (activeSlot === 'primary') {
+          for (const rig of Object.values(gunRigs)) {
+            rig.root.visible = false;
+          }
+        } else {
+          swordRig.root.visible = false;
+          pistolRig.root.visible = false;
+        }
       }
 
-      if (execActive) {
+      // Sleeves and hands never unload while the player is on foot.
+      weaponPivot.visible = true;
+      hands.leftArm.visible = true;
+      hands.rightArm.visible = true;
+      hands.leftSleeve.visible = true;
+      hands.rightSleeve.visible = true;
+      hands.leftHand.visible = true;
+      hands.rightHand.visible = true;
+
+      const stompEnv =
+        p.stompProgress01 > 0.001
+          ? Math.sin(Math.min(1, p.stompProgress01 * 1.15) * Math.PI)
+          : 0;
+      const stompWeight = Math.max(stompEnv, THREE.MathUtils.clamp(p.airStompDive01, 0, 1) * 0.65);
+      const stompOffsetX = stompWeight * 0.035;
+      const stompOffsetY = stompWeight * -0.015;
+      const stompOffsetZ = stompWeight * -0.06;
+      const stompPitch = stompWeight * -0.08;
+      const stompRoll = stompWeight * -0.07;
+
+      if (handExecActive) {
         // Execution hand poses (grab, head bash, punch flurry, knife, choke, throw)
         const u = p.execProgress01;
         weaponPivot.position.set(0, -0.06, -0.26);
@@ -674,6 +704,7 @@ export function createPlayerViewmodel(camera: THREE.Camera): PlayerViewmodelCont
         } else if (p.execMode === 'knife') {
           const stab = Math.sin(u * Math.PI * 6);
           hands.leftArm.position.set(-0.16, -0.14, -0.26);
+          hands.leftArm.rotation.set(0.15, 0.22, 0);
           hands.rightArm.position.set(0.14, -0.06 + Math.abs(stab) * 0.06, -0.22 - Math.max(0, stab) * 0.2);
           hands.rightArm.rotation.set(-0.45, -0.15, 0.2);
         } else if (p.execMode === 'choke') {
@@ -686,12 +717,14 @@ export function createPlayerViewmodel(camera: THREE.Camera): PlayerViewmodelCont
           const push = Math.sin(u * Math.PI);
           hands.leftArm.position.set(-0.18, -0.08, -0.2 - push * 0.26);
           hands.rightArm.position.set(0.18, -0.08, -0.2 - push * 0.26);
+          hands.leftArm.rotation.set(0.1, 0.12, 0);
+          hands.rightArm.rotation.set(0.1, -0.12, 0);
         }
       } else if (activeSlot === 'secondary') {
         hands.knifeMesh.visible = false;
         const aim = adsSmooth;
-        weaponPivot.position.set(bobX, bobY, 0);
-        weaponPivot.rotation.set(0, 0, wallTiltRoll);
+        weaponPivot.position.set(bobX + stompOffsetX, bobY + stompOffsetY, stompOffsetZ);
+        weaponPivot.rotation.set(stompPitch, 0, wallTiltRoll + stompRoll);
 
         evaluateSwordViewmodelKinematics(
           swordSwing,
@@ -741,11 +774,11 @@ export function createPlayerViewmodel(camera: THREE.Camera): PlayerViewmodelCont
         rig.root.rotation.set(0, 0, 0);
 
         weaponPivot.position.set(
-          THREE.MathUtils.lerp(hipX, adsX, adsSmooth) + bobX,
-          THREE.MathUtils.lerp(hipY, adsY, adsSmooth) + bobY,
-          THREE.MathUtils.lerp(hipZ, adsZ, adsSmooth) + recoilKick * 0.055,
+          THREE.MathUtils.lerp(hipX, adsX, adsSmooth) + bobX + stompOffsetX,
+          THREE.MathUtils.lerp(hipY, adsY, adsSmooth) + bobY + stompOffsetY,
+          THREE.MathUtils.lerp(hipZ, adsZ, adsSmooth) + recoilKick * 0.055 + stompOffsetZ,
         );
-        weaponPivot.rotation.set(recoilKick * 0.09, 0, wallTiltRoll);
+        weaponPivot.rotation.set(recoilKick * 0.09 + stompPitch, 0, wallTiltRoll + stompRoll);
 
         hands.rightArm.position.set(0.02, -0.06, 0.04);
         hands.rightArm.rotation.set(0, -0.08, 0);

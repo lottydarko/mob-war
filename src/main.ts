@@ -19,6 +19,7 @@ declare global {
       setupScene: (name:
         | 'maze_gate_fight'
         | 'maze_face_stomp'
+        | 'maze_face_stomp_midswing'
         | 'maze_elevator_ride'
         | 'maze_wide_gunfight'
         | 'city_territory_takeover'
@@ -833,7 +834,7 @@ async function boot(): Promise<void> {
         }
         movement.teleport(gate1.anchorX - 6.8, 0, gate1.anchorZ, -Math.PI / 2, -0.04);
         viewmodel.setPrimaryGun('buria');
-      } else if (name === 'maze_face_stomp') {
+      } else if (name === 'maze_face_stomp' || name === 'maze_face_stomp_midswing') {
         startMaze(1);
         // Supine zombie at z=-3.50, yaw=PI -> head sits at z=-2.735, eyes facing +Y
         // Player at z=-2.00, pitch=-1.04 -> right boot extends to z=-2.74, y=0.22 directly ON the face!
@@ -860,9 +861,13 @@ async function boot(): Promise<void> {
           stompCount: 0,
           dist: 0.75,
         };
-        exec.beginFaceStompAtImpact(victimView, execCallbacks);
-        camBlood01 = 0.14;
-        bloodOverlayEl.style.opacity = '0.14';
+        if (name === 'maze_face_stomp_midswing') {
+          exec.beginFaceStompAtMidSwing(victimView, execCallbacks);
+        } else {
+          exec.beginFaceStompAtImpact(victimView, execCallbacks);
+          camBlood01 = 0.14;
+          bloodOverlayEl.style.opacity = '0.14';
+        }
       } else if (name === 'maze_elevator_ride') {
         startMaze(1);
         const eb = maze.layout.elevatorBounds;
